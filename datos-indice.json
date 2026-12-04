@@ -1,0 +1,645 @@
+{
+ "formato": 1,
+ "fecha": "2026-12-04T14:56:47.356Z",
+ "inicio": "2026-12-04T14:55:40.044Z",
+ "prueba": false,
+ "servidor": "https://www.acueducto.com.co/wassigue/arcgis/rest/services/",
+ "origen": [
+  -8248774.2677815715,
+  518204.81197095546
+ ],
+ "escala": 4,
+ "celda": 500,
+ "sistemas": [
+  {
+   "id": "acueducto",
+   "nombre": "Acueducto",
+   "diametro": "pulgadas",
+   "servicios": [
+    "https://www.acueducto.com.co/wassigue/arcgis/rest/services/RedAcueducto/MapServer"
+   ],
+   "redes": [
+    {
+     "clave": "matriz",
+     "nombre": "Red matriz",
+     "capa": "Red Matriz",
+     "id": 11,
+     "servicio": "RedAcueducto/MapServer",
+     "tramos": 10122,
+     "km": 627.474,
+     "campos": {
+      "fecha": "FECHAINSTALACION",
+      "material": "DOMMATERIAL",
+      "diametro": "DOMDIAMETRONOMINAL",
+      "base": null,
+      "estado": "DOMESTADOENRED",
+      "subtipo": "SUBTIPO",
+      "tipo": null
+     }
+    },
+    {
+     "clave": "menor",
+     "nombre": "Red menor",
+     "capa": "Red Menor",
+     "id": 10,
+     "servicio": "RedAcueducto/MapServer",
+     "tramos": 280192,
+     "km": 8264.154,
+     "campos": {
+      "fecha": "FECHAINSTALACION",
+      "material": "DOMMATERIAL",
+      "diametro": "DOMDIAMETRONOMINAL",
+      "base": null,
+      "estado": "DOMESTADOENRED",
+      "subtipo": "SUBTIPO",
+      "tipo": null
+     }
+    }
+   ],
+   "materiales": [
+    {
+     "c": null,
+     "n": "Sin dato",
+     "f": "sindato"
+    },
+    {
+     "c": "ACE",
+     "n": "Acero",
+     "f": "metal"
+    },
+    {
+     "c": "Otro",
+     "n": "Otro",
+     "f": "otro"
+    },
+    {
+     "c": "Con",
+     "n": "Concreto",
+     "f": "concreto"
+    },
+    {
+     "c": "RT",
+     "n": "Resina Termoestable",
+     "f": "otro"
+    },
+    {
+     "c": "DES",
+     "n": "Desconocido",
+     "f": "sindato"
+    },
+    {
+     "c": "HC",
+     "n": "Hierro Colado",
+     "f": "hf"
+    },
+    {
+     "c": "HF",
+     "n": "Hierro Fundido",
+     "f": "hf"
+    },
+    {
+     "c": "PDB",
+     "n": "Polietileno de Baja Densidad",
+     "f": "pe"
+    },
+    {
+     "c": "HA",
+     "n": "Hierro Acerado",
+     "f": "metal"
+    },
+    {
+     "c": "AC",
+     "n": "Asbesto Cemento",
+     "f": "ac"
+    },
+    {
+     "c": "HG",
+     "n": "Hierro Galvanizado",
+     "f": "metal"
+    },
+    {
+     "c": "CR",
+     "n": "Concreto Reforzado",
+     "f": "concreto"
+    },
+    {
+     "c": "ARB",
+     "n": "Acero Recubierto Bitum",
+     "f": "metal"
+    },
+    {
+     "c": "AA",
+     "n": "Alma Aluminio",
+     "f": "metal"
+    },
+    {
+     "c": "CU",
+     "n": "Cobre",
+     "f": "metal"
+    },
+    {
+     "c": "G",
+     "n": "Galvanizado",
+     "f": "metal"
+    },
+    {
+     "c": "HD",
+     "n": "Hierro Ductil",
+     "f": "hd"
+    },
+    {
+     "c": "RCN",
+     "n": "Revestimiento Concreto Neumatico",
+     "f": "concreto"
+    },
+    {
+     "c": "PVC",
+     "n": "Policloruro de vinilo",
+     "f": "pvc"
+    },
+    {
+     "c": "PFUAD",
+     "n": "Tuberia Plastico Flexible Alta Densidad",
+     "f": "pe"
+    },
+    {
+     "c": "PCCP",
+     "n": "Tuberia de hormigon Pretensada Cilindrica",
+     "f": "concreto"
+    },
+    {
+     "c": "CCP",
+     "n": "Tubería Reforzada con Cilindro de acero y varilla",
+     "f": "concreto"
+    },
+    {
+     "c": "PAD",
+     "n": "Polietileno de alta densidad",
+     "f": "pe"
+    }
+   ],
+   "zonas": {
+    "nombre": "Sector hidráulico",
+    "plural": "sectores hidráulicos",
+    "capa": "Sector",
+    "n": 45
+   }
+  },
+  {
+   "id": "sanitario",
+   "nombre": "Alcantarillado sanitario",
+   "diametro": "metros",
+   "servicios": [
+    "https://www.acueducto.com.co/wassigue/arcgis/rest/services/AlcantarilladoSanitario2021/MapServer"
+   ],
+   "redes": [
+    {
+     "clave": "troncal",
+     "nombre": "Red troncal",
+     "capa": "Red Troncal",
+     "id": 9,
+     "servicio": "AlcantarilladoSanitario2021/MapServer",
+     "tramos": 8106,
+     "km": 479.66,
+     "campos": {
+      "fecha": "FECHAINSTALACION",
+      "material": "DOMMATERIAL",
+      "diametro": "DOMDIAMETRONOMINAL",
+      "base": "BASE",
+      "estado": "DOMESTADOENRED",
+      "subtipo": "SUBTIPO",
+      "tipo": "DOMTIPOSISTEMA"
+     }
+    },
+    {
+     "clave": "local",
+     "nombre": "Red local",
+     "capa": "Red Local",
+     "id": 8,
+     "servicio": "AlcantarilladoSanitario2021/MapServer",
+     "tramos": 155972,
+     "km": 6679.498,
+     "campos": {
+      "fecha": "FECHAINSTALACION",
+      "material": "DOMMATERIAL",
+      "diametro": "DOMDIAMETRONOMINAL",
+      "base": "BASE",
+      "estado": "DOMESTADOENRED",
+      "subtipo": "SUBTIPO",
+      "tipo": "DOMTIPOSISTEMA"
+     }
+    },
+    {
+     "clave": "boxt",
+     "nombre": "Box culvert troncal",
+     "capa": "Box Culvert Troncal",
+     "id": 6,
+     "servicio": "AlcantarilladoSanitario2021/MapServer",
+     "tramos": 700,
+     "km": 45.941,
+     "campos": {
+      "fecha": "FECHAINSTALACION",
+      "material": "DOMMATERIAL",
+      "diametro": "DOMDIAMETRONOMINAL",
+      "base": "BASE",
+      "estado": "DOMESTADOENRED",
+      "subtipo": "SUBTIPO",
+      "tipo": "DOMTIPOSISTEMA"
+     }
+    },
+    {
+     "clave": "boxl",
+     "nombre": "Box culvert local",
+     "capa": "Box Culvert Local",
+     "id": 7,
+     "servicio": "AlcantarilladoSanitario2021/MapServer",
+     "tramos": 84,
+     "km": 1.982,
+     "campos": {
+      "fecha": "FECHAINSTALACION",
+      "material": "DOMMATERIAL",
+      "diametro": "DOMDIAMETRONOMINAL",
+      "base": "BASE",
+      "estado": "DOMESTADOENRED",
+      "subtipo": "SUBTIPO",
+      "tipo": "DOMTIPOSISTEMA"
+     }
+    }
+   ],
+   "materiales": [
+    {
+     "c": null,
+     "n": "Sin dato",
+     "f": "sindato"
+    },
+    {
+     "c": "0",
+     "n": "Desconocido",
+     "f": "sindato"
+    },
+    {
+     "c": "1",
+     "n": "Concreto sin Refuerzo",
+     "f": "concreto"
+    },
+    {
+     "c": "2",
+     "n": "Concreto Reforzado",
+     "f": "concreto"
+    },
+    {
+     "c": "3",
+     "n": "Concreto ExtraReforzado",
+     "f": "concreto"
+    },
+    {
+     "c": "4",
+     "n": "Concreto Reforzado Revestido con Lamina de Polietileno",
+     "f": "concreto"
+    },
+    {
+     "c": "5",
+     "n": "PVC",
+     "f": "pvc"
+    },
+    {
+     "c": "6",
+     "n": "PVC Perfil Cerrado",
+     "f": "pvc"
+    },
+    {
+     "c": "7",
+     "n": "PVC Perfil Abierto",
+     "f": "pvc"
+    },
+    {
+     "c": "8",
+     "n": "Gres",
+     "f": "gres"
+    },
+    {
+     "c": "9",
+     "n": "Poliéster reforzado con Fibra de Vidrio (GRP)",
+     "f": "otro"
+    },
+    {
+     "c": "10",
+     "n": "Polietileno",
+     "f": "pe"
+    },
+    {
+     "c": "11",
+     "n": "Acero",
+     "f": "metal"
+    },
+    {
+     "c": "12",
+     "n": "Ladrillo",
+     "f": "ladrillo"
+    },
+    {
+     "c": "13",
+     "n": "Tierra",
+     "f": "otro"
+    },
+    {
+     "c": "14",
+     "n": "Piedra Pegada",
+     "f": "ladrillo"
+    },
+    {
+     "c": "15",
+     "n": "Rip Rap",
+     "f": "otro"
+    },
+    {
+     "c": "16",
+     "n": "Roca",
+     "f": "otro"
+    },
+    {
+     "c": "17",
+     "n": "Revestimiento en Concreto",
+     "f": "concreto"
+    },
+    {
+     "c": "18",
+     "n": "Revestimiento en Concreto con Baldosas",
+     "f": "concreto"
+    },
+    {
+     "c": "19",
+     "n": "Polietileno de Alta Densidad con pared estructural Corrugada",
+     "f": "pe"
+    },
+    {
+     "c": "20",
+     "n": "Polietileno de Alta Densidad con doble pared, exterior corrugada e interior liso",
+     "f": "pe"
+    },
+    {
+     "c": "21",
+     "n": "Metalica corrugada con revestimiento interno en concreto",
+     "f": "metal"
+    },
+    {
+     "c": "22",
+     "n": "Otro",
+     "f": "otro"
+    },
+    {
+     "c": "99",
+     "n": "No Aplica",
+     "f": "sindato"
+    }
+   ],
+   "zonas": {
+    "nombre": "Subcuenca",
+    "plural": "subcuencas",
+    "capa": "Subcuenca Sanitaria Combinada",
+    "n": 137
+   }
+  },
+  {
+   "id": "pluvial",
+   "nombre": "Alcantarillado pluvial",
+   "diametro": "metros",
+   "servicios": [
+    "https://www.acueducto.com.co/wassigue/arcgis/rest/services/AlcantarilladoPluvial2021/MapServer"
+   ],
+   "redes": [
+    {
+     "clave": "troncal",
+     "nombre": "Red troncal",
+     "capa": "Red Troncal Pluvial",
+     "id": 9,
+     "servicio": "AlcantarilladoPluvial2021/MapServer",
+     "tramos": 10684,
+     "km": 594.492,
+     "campos": {
+      "fecha": "FECHAINSTALACION",
+      "material": "DOMMATERIAL",
+      "diametro": "DOMDIAMETRONOMINAL",
+      "base": "BASE",
+      "estado": "DOMESTADOENRED",
+      "subtipo": "SUBTIPO",
+      "tipo": "DOMTIPOSISTEMA"
+     }
+    },
+    {
+     "clave": "local",
+     "nombre": "Red local",
+     "capa": "Red Local Pluvial",
+     "id": 8,
+     "servicio": "AlcantarilladoPluvial2021/MapServer",
+     "tramos": 71767,
+     "km": 2766.822,
+     "campos": {
+      "fecha": "FECHAINSTALACION",
+      "material": "DOMMATERIAL",
+      "diametro": "DOMDIAMETRONOMINAL",
+      "base": "BASE",
+      "estado": "DOMESTADOENRED",
+      "subtipo": "SUBTIPO",
+      "tipo": "DOMTIPOSISTEMA"
+     }
+    },
+    {
+     "clave": "boxt",
+     "nombre": "Box culvert troncal",
+     "capa": "Box Culvert Troncal Pluvial",
+     "id": 7,
+     "servicio": "AlcantarilladoPluvial2021/MapServer",
+     "tramos": 1508,
+     "km": 87.027,
+     "campos": {
+      "fecha": "FECHAINSTALACION",
+      "material": "DOMMATERIAL",
+      "diametro": "DOMDIAMETRONOMINAL",
+      "base": "BASE",
+      "estado": "DOMESTADOENRED",
+      "subtipo": "SUBTIPO",
+      "tipo": "DOMTIPOSISTEMA"
+     }
+    },
+    {
+     "clave": "boxl",
+     "nombre": "Box culvert local",
+     "capa": "Box Culvert Local Pluvial",
+     "id": 6,
+     "servicio": "AlcantarilladoPluvial2021/MapServer",
+     "tramos": 1508,
+     "km": 87.027,
+     "campos": {
+      "fecha": "FECHAINSTALACION",
+      "material": "DOMMATERIAL",
+      "diametro": "DOMDIAMETRONOMINAL",
+      "base": "BASE",
+      "estado": "DOMESTADOENRED",
+      "subtipo": "SUBTIPO",
+      "tipo": "DOMTIPOSISTEMA"
+     }
+    }
+   ],
+   "materiales": [
+    {
+     "c": null,
+     "n": "Sin dato",
+     "f": "sindato"
+    },
+    {
+     "c": "0",
+     "n": "Desconocido",
+     "f": "sindato"
+    },
+    {
+     "c": "1",
+     "n": "Concreto sin Refuerzo",
+     "f": "concreto"
+    },
+    {
+     "c": "2",
+     "n": "Concreto Reforzado",
+     "f": "concreto"
+    },
+    {
+     "c": "3",
+     "n": "Concreto ExtraReforzado",
+     "f": "concreto"
+    },
+    {
+     "c": "4",
+     "n": "Concreto Reforzado Revestido con Lamina de Polietileno",
+     "f": "concreto"
+    },
+    {
+     "c": "5",
+     "n": "PVC",
+     "f": "pvc"
+    },
+    {
+     "c": "6",
+     "n": "PVC Perfil Cerrado",
+     "f": "pvc"
+    },
+    {
+     "c": "7",
+     "n": "PVC Perfil Abierto",
+     "f": "pvc"
+    },
+    {
+     "c": "8",
+     "n": "Gres",
+     "f": "gres"
+    },
+    {
+     "c": "9",
+     "n": "Poliéster reforzado con Fibra de Vidrio (GRP)",
+     "f": "otro"
+    },
+    {
+     "c": "10",
+     "n": "Polietileno",
+     "f": "pe"
+    },
+    {
+     "c": "11",
+     "n": "Acero",
+     "f": "metal"
+    },
+    {
+     "c": "12",
+     "n": "Ladrillo",
+     "f": "ladrillo"
+    },
+    {
+     "c": "13",
+     "n": "Tierra",
+     "f": "otro"
+    },
+    {
+     "c": "14",
+     "n": "Piedra Pegada",
+     "f": "ladrillo"
+    },
+    {
+     "c": "15",
+     "n": "Rip Rap",
+     "f": "otro"
+    },
+    {
+     "c": "16",
+     "n": "Roca",
+     "f": "otro"
+    },
+    {
+     "c": "17",
+     "n": "Revestimiento en Concreto",
+     "f": "concreto"
+    },
+    {
+     "c": "18",
+     "n": "Revestimiento en Concreto con Baldosas",
+     "f": "concreto"
+    },
+    {
+     "c": "19",
+     "n": "Polietileno de Alta Densidad con pared estructural Corrugada",
+     "f": "pe"
+    },
+    {
+     "c": "20",
+     "n": "Polietileno de Alta Densidad con doble pared, exterior corrugada e interior liso",
+     "f": "pe"
+    },
+    {
+     "c": "21",
+     "n": "Metalica corrugada con revestimiento interno en concreto",
+     "f": "metal"
+    },
+    {
+     "c": "22",
+     "n": "Otro",
+     "f": "otro"
+    },
+    {
+     "c": "99",
+     "n": "No Aplica",
+     "f": "sindato"
+    }
+   ],
+   "zonas": {
+    "nombre": "Subcuenca",
+    "plural": "subcuencas",
+    "capa": "Subcuenca Pluvial",
+    "n": 45
+   }
+  }
+ ],
+ "totales": {
+  "tramos": 540643,
+  "partes": 540688,
+  "vertices": 1351531,
+  "recibidos": 543405,
+  "virtuales": 526,
+  "sinGeometria": 1536,
+  "fuera": 700,
+  "sinFecha": 0,
+  "fechaRara": 0
+ },
+ "archivos": [
+  {
+   "nombre": "datos-1.bin",
+   "tramos": 540643,
+   "partes": 540688,
+   "vertices": 1351531,
+   "bytes": 6089992
+  }
+ ],
+ "zonas": "zonas.bin",
+ "anioRef": 2026,
+ "avisos": [
+  "700 tramos con coordenadas fuera de Bogotá se descartaron.",
+  "526 tramos virtuales (conexiones de la red sin tubería física) no se incluyen."
+ ]
+}
