@@ -2,7 +2,7 @@
 
 Mapa de la edad y el material de las redes de acueducto, alcantarillado sanitario y alcantarillado pluvial de Bogotá, tramo por tramo, hecho con la información geográfica que publica la Empresa de Acueducto y Alcantarillado de Bogotá (EAAB).
 
-**Ver el mapa:** https://jonathant-pub.github.io/redes-bogota/
+**Ver el mapa:** https://jonathant-pub.github.io/edades-redes-eaab/
 
 ![Bogotá bajo tierra](vista-previa.png)
 
@@ -26,6 +26,8 @@ Los datos se descargan una sola vez con `preparar.html`, que corre en el navegad
 
 De cada tramo se toman la geometría y los campos `FECHAINSTALACION`, `DOMMATERIAL`, `DOMDIAMETRONOMINAL` (o `BASE` en los box culverts) y `DOMESTADOENRED`. Los nombres de los materiales salen de los dominios de cada capa y se agrupan en familias (asbesto cemento, hierro fundido, hierro dúctil, acero y otros metales, concreto, gres, ladrillo y mampostería, PVC, polietileno y otros materiales). No se incluyen las acometidas ni las líneas laterales, tampoco los tramos virtuales. Cada tramo queda en el sector o la subcuenca donde cae su punto medio.
 
+La versión publicada se preparó el 4 de diciembre de 2026: 540.643 tramos, 8.892 km de acueducto, 7.207 km de alcantarillado sanitario y 3.448 km de alcantarillado pluvial, con 45 sectores hidráulicos, 101 subcuencas sanitarias y 36 subcuencas pluviales.
+
 La página guarda el avance en el navegador: si se interrumpe, «Continuar» retoma desde el último bloque descargado. Tiene una opción de zona de prueba (2 km alrededor de la Plaza de Bolívar) para revisar que todo funcione antes de bajar la ciudad completa.
 
 ## Archivos
@@ -37,6 +39,13 @@ La página guarda el avance en el navegador: si se interrumpe, «Continuar» ret
 - `vista-previa.png`: imagen que muestran los buscadores y las redes al compartir el enlace. Se genera desde el mismo mapa, en la sección «Datos».
 
 `preparar.html` no hace falta en el repositorio: se usa en el equipo para producir los archivos de datos.
+
+## Particularidades de los datos
+
+- **El año 1900 es un valor de relleno.** En el alcantarillado sanitario 2.392 km (un tercio de la red) y en el pluvial 1.104 km traen 1900 como fecha de instalación, y ningún tramo cae entre 1901 y 1909. El mapa los cuenta como sin fecha; en el acueducto son 17,9 km.
+- **Box culverts pluviales repetidos.** Las capas Box Culvert Troncal Pluvial y Box Culvert Local Pluvial del servicio devuelven los mismos 1.508 tramos (87 km). Se cuentan una sola vez, como box culvert troncal.
+- **Subcuencas partidas.** Algunas subcuencas vienen en varios polígonos con el mismo nombre; el mapa las une para que cada una aparezca una sola vez en las cifras y en el orden de priorización.
+- Se descartaron 700 tramos con coordenadas fuera de Bogotá y 526 tramos virtuales.
 
 ## Alcance
 

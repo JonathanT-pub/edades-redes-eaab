@@ -6,20 +6,20 @@
 <title>Bogotá bajo tierra: edad y material de las redes de acueducto y alcantarillado</title>
 <meta name="description" content="Mapa interactivo de la edad y el material de las redes de acueducto, alcantarillado sanitario y alcantarillado pluvial de Bogotá, tramo por tramo, con la información que publica la EAAB. Ejercicio académico de Jonathan Tagua.">
 <meta name="robots" content="index, follow">
-<link rel="canonical" href="https://jonathant-pub.github.io/redes-bogota/">
+<link rel="canonical" href="https://jonathant-pub.github.io/edades-redes-eaab/">
 <meta name="author" content="Jonathan Tagua">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://jonathant-pub.github.io/redes-bogota/">
+<meta property="og:url" content="https://jonathant-pub.github.io/edades-redes-eaab/">
 <meta property="og:title" content="Bogotá bajo tierra">
 <meta property="og:description" content="Edad y material de las redes de acueducto y alcantarillado de Bogotá, tramo por tramo, con la información que publica la EAAB.">
-<meta property="og:image" content="https://jonathant-pub.github.io/redes-bogota/vista-previa.png">
+<meta property="og:image" content="https://jonathant-pub.github.io/edades-redes-eaab/vista-previa.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Mapa de las redes de Bogotá coloreadas según los años desde su instalación">
 <meta property="og:locale" content="es_CO">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Bogotá bajo tierra">
-<meta name="twitter:image" content="https://jonathant-pub.github.io/redes-bogota/vista-previa.png">
+<meta name="twitter:image" content="https://jonathant-pub.github.io/edades-redes-eaab/vista-previa.png">
 <meta name="theme-color" content="#0c1b26">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230c1b26'/%3E%3Cpath d='M5 10h9v12h13' fill='none' stroke='%23f68913' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M5 22h5M19 5v8h8' fill='none' stroke='%23b0325a' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -881,7 +881,7 @@ dialog::backdrop{background:rgba(12,27,38,.85)}
     <details class="sec-p">
       <summary>Cómo se hizo</summary>
       <p id="txtMetodo1"></p>
-      <p>La edad se cuenta en años desde la fecha de instalación registrada hasta <span class="anioActual"></span>. No se incluyen las acometidas ni las líneas laterales, tampoco los tramos virtuales que la red usa para conectar sin que haya tubería. Cada tramo queda en el sector hidráulico o en la subcuenca donde cae su punto medio.</p>
+      <p>La edad se cuenta en años desde la fecha de instalación registrada hasta <span class="anioActual"></span>. Los tramos con fecha en 1900 se cuentan como sin fecha: en el alcantarillado ese año reúne cerca de un tercio de la red y ningún tramo cae entre 1901 y 1909, lo que muestra que es un valor de relleno y no el año de la obra. No se incluyen las acometidas ni las líneas laterales, tampoco los tramos virtuales que la red usa para conectar sin que haya tubería. Cada tramo queda en el sector hidráulico o en la subcuenca donde cae su punto medio.</p>
       <p>Los materiales se agrupan en familias según el nombre que trae el dominio de la EAAB: el hierro colado va con el hierro fundido; el acero, el hierro galvanizado y el cobre quedan juntos, y los materiales poco frecuentes, como la fibra de vidrio o los canales en tierra, van en «otros materiales». La ficha de cada tramo muestra el material tal como lo registra la EAAB.</p>
       <p>La fecha registrada puede ser la de incorporación del tramo al sistema y no siempre la de la obra, y la edad por sí sola no dice en qué estado está una tubería. El mapa sirve para ver dónde se concentran las redes antiguas o ciertos materiales y para plantear preguntas sobre la renovación, no para decidirla.</p>
     </details>
@@ -1159,12 +1159,13 @@ const Gzip = {
 // 1. Configuración
 // ---------------------------------------------------------------------
 const CFG = {
-  sitio: 'https://jonathant-pub.github.io/redes-bogota/',
+  sitio: 'https://jonathant-pub.github.io/edades-redes-eaab/',
   tiles: 'https://serviciosgis.catastrobogota.gov.co/arcgis/rest/services/Mapa_Referencia/mapa_base_3857/MapServer/tile/{z}/{y}/{x}',
   indice: 'datos-indice.json',
   zonas: 'zonas.bin',
   anioActual: new Date().getFullYear(),
   histInicio: 1900,
+  anioRelleno: 1900,     // fecha que la EAAB usa cuando no tiene la de instalación
   umbrales: [30, 40, 50, 60, 70],
   kmMinZona: 1,
   rankingCorto: 10,
@@ -1190,7 +1191,7 @@ const DEC1 = new Intl.NumberFormat('es-CO', { minimumFractionDigits: 1, maximumF
 const fmt = n => NUM.format(Math.round(n));
 const fmtKm = km => (km >= 100 ? fmt(km) : DEC1.format(km)) + ' km';
 const pct = (a, b) => (b > 0 ? 100 * a / b : 0);
-const fmtPct = (a, b) => { const p = pct(a, b); return (p >= 10 || p === 0 ? fmt(p) : DEC1.format(p)) + '%'; };
+const fmtPct = (a, b) => { const p = pct(a, b); return p > 0 && p < 0.05 ? '<0,1%' : (p >= 10 || p === 0 ? fmt(p) : DEC1.format(p)) + '%'; };
 const fmtMB = b => DEC1.format(b / 1048576) + ' MB';
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const ANIO0 = FORMATO.anioMin;
@@ -1225,7 +1226,10 @@ const D = {
   porSis: [],            // Uint32Array con los tramos de cada sistema
   celdas: [],            // índice espacial por sistema
   ext: [],               // extensión del 99% central por sistema
-  zonas: {}              // por id de sistema: { nombre, plural, capa, zonas: [{ n, a, caja }] }
+  zonas: {},             // por id de sistema: { nombre, plural, capa, zonas: [{ n, a, caja }] }
+  DUP: null,             // 1 = tramo repetido en otra red del mismo sistema (se omite)
+  kmRelleno: null,       // km con la fecha de relleno, por sistema
+  duplicados: []         // { s, c, de, n, km }
 };
 
 const Datos = {
@@ -1282,6 +1286,7 @@ const Datos = {
     D.ANIO = new Int16Array(n); D.MAT = new Uint16Array(n); D.FAM = new Uint8Array(n);
     D.DIM = new Uint16Array(n); D.EST = new Uint8Array(n); D.TIPO = new Uint8Array(n);
     D.ZONA = new Uint16Array(n); D.LEN = new Float32Array(n); D.CLASE = new Int8Array(n);
+    D.DUP = new Uint8Array(n); D.kmRelleno = new Float64Array(indice.sistemas.length); D.duplicados = [];
     // Familia de cada material, por sistema
     const famDe = D.sistemas.map(s => s.materiales.map(m => Math.max(0, ORDEN_FAMILIAS.indexOf(FAMILIAS[m.f] ? m.f : familiaMaterial(m.n)))));
     const pos = { f: 0, a: 0, v: 0 };
@@ -1316,7 +1321,8 @@ const Datos = {
       D.SIS[f] = s; D.CAPA[f] = sc % 16;
       D.OID[f] = L.u();
       const a = L.u();
-      D.ANIO[f] = a ? a + FORMATO.baseAnio : 0;
+      const relleno = a + FORMATO.baseAnio === CFG.anioRelleno;
+      D.ANIO[f] = a && !relleno ? a + FORMATO.baseAnio : 0;
       const m = L.u();
       D.MAT[f] = m;
       D.FAM[f] = famDe[s] && famDe[s][m] != null ? famDe[s][m] : IDX_SINDATO;
@@ -1340,16 +1346,43 @@ const Datos = {
       BB[4 * f] = x0; BB[4 * f + 1] = y0; BB[4 * f + 2] = x1; BB[4 * f + 3] = y1;
       const lat = (2 * Math.atan(Math.exp(((y0 + y1) / 2 + OY) / R_TIERRA)) - PI / 2);
       D.LEN[f] = largo * Math.cos(lat);
+      if (relleno) D.kmRelleno[s] += D.LEN[f] / 1000;
     }
+  },
+  /**
+   * Tramos repetidos: algunas capas del servicio publican los mismos tramos que otra
+   * (mismo OBJECTID y misma geometría). Se dejan en la red que va primero.
+   */
+  repetidos() {
+    const visto = new Map(), V = D.V, RA = D.RA, PA = D.PA;
+    const igual = (f, g) => {
+      const a0 = RA[PA[f]], a1 = RA[PA[f + 1]], b0 = RA[PA[g]], b1 = RA[PA[g + 1]];
+      return a1 - a0 === b1 - b0 && V[2 * a0] === V[2 * b0] && V[2 * a0 + 1] === V[2 * b0 + 1] && V[2 * a1 - 2] === V[2 * b1 - 2] && V[2 * a1 - 1] === V[2 * b1 - 1];
+    };
+    const pares = new Map();
+    for (let f = 0; f < D.n; f++) {
+      const k = D.SIS[f] * 4294967296 + D.OID[f], g = visto.get(k);
+      if (g === undefined) { visto.set(k, f); continue; }
+      if (D.CAPA[g] === D.CAPA[f] || !igual(f, g)) continue;
+      const [queda, sale] = D.CAPA[g] < D.CAPA[f] ? [g, f] : [f, g];
+      D.DUP[sale] = 1;
+      visto.set(k, queda);
+      const clave = D.SIS[f] + ':' + D.CAPA[sale] + ':' + D.CAPA[queda];
+      const r = pares.get(clave) || { s: D.SIS[f], c: D.CAPA[sale], de: D.CAPA[queda], n: 0, km: 0 };
+      r.n++; r.km += D.LEN[sale] / 1000;
+      pares.set(clave, r);
+    }
+    D.duplicados = [...pares.values()];
   },
   /** Índice por celdas de 500 m para cada sistema, y extensión del 99% central. */
   indexar() {
     const n = D.n, BB = D.BB, t = FORMATO.celda, S = D.sistemas.length;
+    Datos.repetidos();
     const cuenta = new Uint32Array(S);
-    for (let f = 0; f < n; f++) cuenta[D.SIS[f]]++;
+    for (let f = 0; f < n; f++) if (!D.DUP[f]) cuenta[D.SIS[f]]++;
     D.porSis = Array.from({ length: S }, (_, s) => new Uint32Array(cuenta[s]));
     const lleno = new Uint32Array(S);
-    for (let f = 0; f < n; f++) { const s = D.SIS[f]; D.porSis[s][lleno[s]++] = f; }
+    for (let f = 0; f < n; f++) { if (D.DUP[f]) continue; const s = D.SIS[f]; D.porSis[s][lleno[s]++] = f; }
     for (let s = 0; s < S; s++) {
       const lista = D.porSis[s];
       if (!lista.length) { D.celdas[s] = null; D.ext[s] = null; continue; }
@@ -1738,6 +1771,20 @@ const Zonas = {
   capas: {}, velo: null, borde: null,
   cargar(j) {
     for (const [id, r] of Object.entries(j.sistemas || {})) {
+      // Una subcuenca puede venir partida en varios polígonos con el mismo nombre («Arzobispo», «Arzobispo (2)»): se unen
+      const unidas = [], porNombre = new Map(), nuevo = new Uint16Array(r.zonas.length + 1);
+      r.zonas.forEach((z, i) => {
+        const base = z.n.replace(/\s\(\d+\)$/, '');
+        let k = porNombre.get(base);
+        if (k === undefined) { k = unidas.length; porNombre.set(base, k); unidas.push({ n: base, a: [] }); }
+        unidas[k].a.push(...z.a);
+        nuevo[i + 1] = k + 1;
+      });
+      if (unidas.length < r.zonas.length) {
+        const s = D.sistemas.findIndex(x => x.id === id);
+        for (let f = 0; f < D.n; f++) if (D.SIS[f] === s && D.ZONA[f] <= r.zonas.length) D.ZONA[f] = nuevo[D.ZONA[f]];
+        r.zonas = unidas;
+      }
       for (const z of r.zonas) {
         let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
         for (const a of z.a) for (let k = 0; k < a.length; k += 2) { x0 = Math.min(x0, a[k]); x1 = Math.max(x1, a[k]); y0 = Math.min(y0, a[k + 1]); y1 = Math.max(y1, a[k + 1]); }
@@ -1813,7 +1860,7 @@ const Tip = {
     let txt;
     if (EST.modo === 'edad') txt = D.ANIO[f] ? '<b>' + D.ANIO[f] + '</b>, ' + (CFG.anioActual - D.ANIO[f]) + ' años' : 'Sin fecha de instalación';
     else txt = '<b>' + esc(FAMILIAS[ORDEN_FAMILIAS[D.FAM[f]]].n) + '</b>';
-    t.innerHTML = '<span class="sw" style="background:' + Clases.color(c) + '"></span>' + txt;
+    t.innerHTML = '<span class="sw" style="background:' + Clases.color(c) + '"></span><span>' + txt + '</span>';
     t.style.transform = 'translate(' + (p.x + 14) + 'px,' + (p.y + 14) + 'px)';
     t.hidden = false;
   },
@@ -1939,7 +1986,11 @@ const Panel = {
   },
   capas() {
     const S = D.sistemas[EST.s], off = Clases.apagadas(), A = EST.agg;
-    $('capas').innerHTML = S.redes.map((r, i) => '<label class="chk"><input type="checkbox" data-capa="' + i + '"' + (off.includes(i) ? '' : ' checked') + '><span>' + esc(r.nombre) + ' <span class="km">' + fmtKm(A.capaKm[i]) + '</span></span></label>').join('');
+    $('capas').innerHTML = S.redes.map((r, i) => {
+      const dup = D.duplicados.find(d => d.s === EST.s && d.c === i && !A.capaKm[i]);
+      return '<label class="chk"><input type="checkbox" data-capa="' + i + '"' + (off.includes(i) ? '' : ' checked') + (dup ? ' disabled' : '') + '><span>' + esc(r.nombre) + ' <span class="km">' +
+        (dup ? 'repite los tramos de ' + esc(S.redes[dup.de].nombre.toLowerCase()) : fmtKm(A.capaKm[i])) + '</span></span></label>';
+    }).join('');
   },
   cifra(t, v, d, largo) {
     return '<div class="cifra"><p class="cifra-t">' + esc(t) + '</p><p class="cifra-v' + (largo ? ' largo' : '') + '">' + esc(v) + '</p><p class="cifra-d">' + esc(d) + '</p></div>';
@@ -2002,14 +2053,23 @@ const Panel = {
     const fecha = new Date(I.fecha).toLocaleDateString('es-CO', { day: 'numeric', month: 'long', year: 'numeric' });
     const filas = [['Preparados', fecha]];
     D.sistemas.forEach((S, s) => {
-      const km = S.redes.reduce((a, r) => a + (r.km || 0), 0);
+      let km = 0;
+      for (const f of D.porSis[s]) km += D.LEN[f] / 1000;
       filas.push([S.nombre, fmt(D.porSis[s].length) + ' tramos, ' + fmtKm(km)]);
     });
     const host = (D.sistemas.flatMap(S => S.servicios || [])[0] || '').replace(/^(https?:\/\/[^/]+).*$/, '$1');
     filas.push(['Servicios', D.sistemas.flatMap(S => S.servicios || []).map(u => u.replace(/\/(MapServer|FeatureServer)$/, '').split('/').pop()).filter((v, i, a) => a.indexOf(v) === i).join(', ') + (host ? ' (' + host.replace(/^https?:\/\//, '') + ')' : '')]);
     filas.push(['Campos', 'FECHAINSTALACION, DOMMATERIAL, DOMDIAMETRONOMINAL']);
     $('datosInfo').innerHTML = filas.map(([a, b]) => '<dt>' + esc(a) + '</dt><dd>' + esc(b) + '</dd>').join('');
-    const avisos = (I.prueba ? ['Estos son datos de una zona de prueba, no de toda la ciudad.'] : []).concat(I.avisos || []);
+    const propios = [];
+    D.sistemas.forEach((S, s) => {
+      if (D.kmRelleno[s] >= 0.05) propios.push(S.nombre + ': ' + fmtKm(D.kmRelleno[s]) + ' traen como fecha de instalación el año ' + CFG.anioRelleno + ', que en los datos funciona como valor de relleno; se cuentan como sin fecha.');
+    });
+    for (const d of D.duplicados) {
+      const S = D.sistemas[d.s];
+      propios.push(S.nombre + ': las capas ' + S.redes[d.c].nombre.toLowerCase() + ' y ' + S.redes[d.de].nombre.toLowerCase() + ' traen los mismos ' + fmt(d.n) + ' tramos (' + fmtKm(d.km) + '); se cuentan una sola vez, en ' + S.redes[d.de].nombre.toLowerCase() + '.');
+    }
+    const avisos = (I.prueba ? ['Estos son datos de una zona de prueba, no de toda la ciudad.'] : []).concat(propios, (I.avisos || []).filter(a => !/mismos .* tramos|valor de relleno/.test(a)));
     $('avisosLista').innerHTML = avisos.map(a => '<li>' + esc(a) + '</li>').join('');
     $('avisosLista').hidden = !avisos.length;
     if (I.prueba) $('detDatos').open = true;
@@ -2426,7 +2486,7 @@ const Poster = {
       ctx.textBaseline = 'alphabetic';
     });
     ctx.font = F(400, 18); ctx.fillStyle = '#9aabb8';
-    const pieV = Poster.lineas(ctx, 'Ejercicio académico de ' + CFG.autor + ' con datos publicados por la EAAB.', AW);
+    const pieV = Poster.lineas(ctx, 'Ejercicio académico de ' + CFG.autor + ' con datos de la EAAB.', AW);
     pieV.forEach((l, i) => ctx.fillText(l, X, H - 36 - (pieV.length - 1 - i) * 24));
     return cv;
   },
